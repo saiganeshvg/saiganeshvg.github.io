@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================= SEO ================= -->
+  <title>Sai Ganesh — Full Stack Developer | Web Development &amp; Digital Solutions</title>
+  <meta name="description" content="Sai Ganesh is a Full Stack Developer based in Hyderabad, India building modern, scalable, high-performance websites, web applications, e-commerce stores and APIs for startups and businesses worldwide." />
+  <meta name="author" content="Sai Ganesh" />
+  <meta name="theme-color" content="#F5F3EE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sai Ganesh — Full Stack Developer" />
+  <meta property="og:description" content="Powerful, scalable and modern web solutions that drive business growth." />
+  <!-- EDIT: add your live site URL + og image once deployed -->
+  <!-- <meta property="og:url" content="https://yourdomain.com" /> -->
+  <!-- <meta property="og:image" content="https://yourdomain.com/og-preview.jpg" /> -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141413'/%3E%3Cpath d='M22 18 L12 32 L22 46' stroke='%23E04422' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 18 L52 32 L42 46' stroke='%23F5F3EE' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 13 L28 51' stroke='%23E04422' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Sai Ganesh — Full Stack Development",
+    "description": "Website development, full stack web applications, e-commerce and API development.",
+    "founder": { "@type": "Person", "name": "Sai Ganesh", "jobTitle": "Full Stack Developer" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Hyderabad",
+      "addressRegion": "Telangana",
+      "addressCountry": "IN"
+    },
+    "areaServed": "Worldwide",
+    "serviceType": ["Website Development","Full Stack Development","E-commerce Development","API Development","Website Maintenance"]
+  }
+  </script>
+
+  <!-- Fonts: Fraunces (Editorial Serif) + Plus Jakarta Sans (Body) + JetBrains Mono (Labels/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:  '#F5F3EE',
+            stone:  { 200: '#E0DDD5', 300: '#D1CCC0', 600: '#57534E' },
+            ink:    '#141413',
+            signal: { DEFAULT: '#E04422', hover: '#C73819', tint: 'rgba(224,68,34,0.08)' }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans:  ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono:  ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js for subtle 3D hero background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --paper: #F5F3EE;
+      --ink: #141413;
+      --muted: #57534E;
+      --line: #E0DDD5;
+      --signal: #E04422;
+      --signal-hover: #C73819;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(224, 68, 34, 0.18); color: var(--ink); }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: #CFCAC0; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--signal); }
+
+    .wrap { max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+    @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+
+    /* Crisp elevated editorial cards */
+    .studio-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      transition: transform 0.28s cubic-bezier(.22,1,.36,1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .studio-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+      box-shadow: 0 18px 40px -24px rgba(20, 20, 19, 0.18);
+    }
+
+    /* Hairline row hover transition for Services */
+    .service-row {
+      border-top: 1px solid var(--line);
+      transition: background-color 0.25s ease, padding-inline 0.25s ease;
+    }
+    .service-row:last-child { border-bottom: 1px solid var(--line); }
+    .service-row:hover {
+      background-color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Subtle pulse for live availability dot */
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(2.3); opacity: 0; }
+    }
+    .pulse-ring { animation: pulse-ring 2s cubic-bezier(0,0,.2,1) infinite; }
+
+    /* Toast slide transition */
+    #toast {
+      transform: translateY(140%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s ease;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* 3D Perspective Tilt & Depth Effects */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 22px 45px -18px rgba(20, 20, 19, 0.16);
+      border-color: var(--ink);
+    }
+    .tilt-inner {
+      transform: translateZ(20px);
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    /* Full-page subtle 3D ambient canvas */
+    #page-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+    }
+
+    /* Page loader overlay */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      transition: opacity 0.6s cubic-bezier(.22,1,.36,1), visibility 0.6s ease;
+    }
+    #page-loader.is-loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-bar-track {
+      width: 14rem;
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+      border-radius: 999px;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--signal);
+      transition: width 0.55s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Scroll progress hairline */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--signal);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* 3D depth on sections & cards */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+    .service-row {
+      transform-style: preserve-3d;
+      transition: background-color 0.25s ease, transform 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .service-row:hover {
+      transform: perspective(1100px) translateZ(10px);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen relative">
+
+  <!-- Full-page 3D ambient backdrop -->
+  <canvas id="page-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Page loading curtain -->
+  <div id="page-loader" aria-live="polite">
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 bg-ink text-paper flex items-center justify-center rounded-sm font-serif font-medium text-xl">SG</span>
+      <span class="font-serif text-xl text-ink tracking-tight">Sai Ganesh</span>
+    </div>
+    <div class="loader-bar-track">
+      <div id="loaderBar" class="loader-bar-fill"></div>
+    </div>
+    <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-stone-600">
+      <span>Loading Studio</span>
+      <button id="enableSoundBtn" type="button" class="px-2.5 py-1 border border-stone-200 bg-white text-ink rounded-sm hover:border-signal hover:text-signal transition-colors">
+        Sound: Off
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header id="navbar" class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-stone-200 transition-all">
+    <div class="wrap flex items-center justify-between h-[76px]">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-3 group" aria-label="Sai Ganesh Home">
+        <span class="w-9 h-9 bg-ink text-paper flex items-center justify-center rounded-sm font-serif font-medium text-lg tracking-tight group-hover:bg-signal transition-colors">
+          SG
+        </span>
+        <div class="leading-none">
+          <span class="block font-serif font-semibold text-ink text-base tracking-tight">Sai Ganesh</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-stone-600">
+        <a href="#services" class="hover:text-ink transition-colors">Services</a>
+        <a href="#about" class="hover:text-ink transition-colors">About</a>
+        <a href="#process" class="hover:text-ink transition-colors">Process</a>
+        <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-signal text-white text-xs font-mono uppercase tracking-[0.1em] hover:bg-signal-hover transition-colors rounded-sm">
+          <span>Start a Project</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="menuBtn" type="button" aria-label="Toggle Menu" class="md:hidden w-10 h-10 border border-stone-200 bg-white flex items-center justify-center text-ink hover:border-ink transition-colors rounded-sm">
+          <i data-lucide="menu" id="menuIconOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="menuIconClose" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-stone-200 bg-white">
+      <nav class="wrap py-5 flex flex-col divide-y divide-stone-200/70 text-sm font-medium">
+        <a href="#services" class="mobile-link py-3.5 text-ink hover:text-signal transition-colors">Services</a>
+        <a href="#about" class="mobile-link py-3.5 text-ink hover:text-signal transition-colors">About</a>
+        <a href="#process" class="mobile-link py-3.5 text-ink hover:text-signal transition-colors">Process</a>
+        <a href="#contact" class="mobile-link py-3.5 text-ink hover:text-signal transition-colors">Contact</a>
+        <div class="pt-4">
+          <a href="#contact" class="mobile-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-signal text-white font-mono text-xs uppercase tracking-[0.1em] rounded-sm">
+            <span>Start a Project</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= EDITORIAL HERO ================= -->
+    <section class="relative overflow-hidden pt-14 pb-16 md:pt-24 md:pb-24 border-b border-stone-200">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap relative z-10">
+        <!-- Top Meta Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10 reveal">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white border border-stone-200 rounded-full text-[11px] font-mono uppercase tracking-[0.1em] text-ink">
+            <span class="relative flex h-2 w-2">
+              <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-signal"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-signal"></span>
+            </span>
+            Available for projects &middot; 2026
+          </div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-stone-600">
+            Hyderabad, Telangana, India &bull; Worldwide
+          </p>
+        </div>
+
+        <!-- Oversized Editorial Headline -->
+        <h1 class="font-serif font-normal text-ink text-4xl sm:text-6xl lg:text-[5.25rem] leading-[1.03] tracking-[-0.025em] max-w-5xl reveal">
+          Engineering <em class="italic text-signal font-normal">sharp</em>, scalable web systems for modern businesses.
+        </h1>
+
+        <!-- Value Prop + Dual CTAs -->
+        <div class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-8 items-end reveal">
+          <p class="lg:col-span-6 text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
+            I’m <strong class="text-ink font-semibold">Sai Ganesh</strong>, a Full Stack Developer designing and building high-performance websites, custom web applications, e-commerce stores, and resilient APIs that turn ideas into measurable growth.
+          </p>
+          <div class="lg:col-span-6 flex flex-wrap lg:justify-end gap-3.5">
+            <a href="#services" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-ink text-paper text-xs font-mono uppercase tracking-[0.1em] hover:bg-signal transition-colors rounded-sm">
+              <span>Explore Services</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white border border-stone-200 text-ink text-xs font-mono uppercase tracking-[0.1em] hover:border-ink transition-colors rounded-sm">
+              <span>Book a Consultation</span>
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 / SERVICES ================= -->
+    <section id="services" class="py-20 md:py-28 border-b border-stone-200">
+      <div class="wrap">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-signal font-medium">01 / Services</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl text-ink tracking-tight leading-[1.08]">Capabilities built for longevity</h2>
+        </div>
+
+        <!-- Swiss Editorial Typographic Rows -->
+        <div class="reveal">
+          <div class="service-row py-8 md:py-10 px-2 md:px-4 grid md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-mono text-xs text-signal">01</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-ink">Website Development</h3>
+            <p class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+              Editorial, responsive marketing sites and landing pages engineered for rapid load times, SEO authority, and clear conversion paths.
+            </p>
+            <div class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.08em] text-stone-600">2–4 Weeks</div>
+          </div>
+
+          <div class="service-row py-8 md:py-10 px-2 md:px-4 grid md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-mono text-xs text-signal">02</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-ink">Full Stack Web Apps</h3>
+            <p class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+              Custom SaaS platforms, client portals, and internal dashboards with secure authentication, role management, and real-time data.
+            </p>
+            <div class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.08em] text-stone-600">4–10 Weeks</div>
+          </div>
+
+          <div class="service-row py-8 md:py-10 px-2 md:px-4 grid md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-mono text-xs text-signal">03</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-ink">E-Commerce Stores</h3>
+            <p class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+              Fast, reliable online stores with product filtering, Stripe/Razorpay checkouts, order workflows, and clean admin tools.
+            </p>
+            <div class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.08em] text-stone-600">4–8 Weeks</div>
+          </div>
+
+          <div class="service-row py-8 md:py-10 px-2 md:px-4 grid md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-mono text-xs text-signal">04</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-ink">API Development</h3>
+            <p class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+              Well-documented REST and GraphQL APIs, third-party payment or CRM integrations, webhook automation, and schema design.
+            </p>
+            <div class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.08em] text-stone-600">2–6 Weeks</div>
+          </div>
+
+          <div class="service-row py-8 md:py-10 px-2 md:px-4 grid md:grid-cols-12 gap-4 items-baseline">
+            <span class="md:col-span-1 font-mono text-xs text-signal">05</span>
+            <h3 class="md:col-span-4 font-serif text-2xl text-ink">Maintenance &amp; Performance</h3>
+            <p class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+              Core Web Vitals audits, bug fixes, dependency upgrades, security hardening, and ongoing technical stewardship post-launch.
+            </p>
+            <div class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.08em] text-stone-600">Retainer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 / ABOUT & TECH STACK ================= -->
+    <section id="about" class="py-20 md:py-28 border-b border-stone-200">
+      <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Editorial Bio -->
+        <div class="lg:col-span-5 reveal">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-signal font-medium">02 / About</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-ink tracking-tight leading-[1.12]">
+            Crafted with clarity, engineered for scale.
+          </h2>
+          <p class="mt-6 text-stone-600 leading-relaxed">
+            I believe great software feels effortless to the user and calm to the engineering team behind it. Based in Hyderabad and collaborating globally, I bridge product design sensibilities with disciplined backend engineering.
+          </p>
+          <p class="mt-4 text-stone-600 leading-relaxed">
+            Every engagement comes with transparent milestones, clean version-controlled code, and thoughtful documentation—so your product stays easy to extend long after launch day.
+          </p>
+        </div>
+
+        <!-- Tech Stack Grid -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 reveal">
+          <div class="bg-white border border-stone-200 p-6">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal mb-4">Frontend</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">React</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Next.js</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">TypeScript</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Tailwind CSS</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">HTML5 / CSS3</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 p-6">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal mb-4">Backend</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Node.js</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Express.js</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Python / FastAPI</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">REST &amp; GraphQL</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">OAuth / JWT</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 p-6">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal mb-4">Database &amp; Cloud</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">PostgreSQL</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">MongoDB</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Redis</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Prisma</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">AWS / Vercel</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-stone-200 p-6">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal mb-4">Tooling</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Docker</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Stripe / Razorpay</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">CI/CD</span>
+              <span class="px-3 py-1.5 bg-paper border border-stone-200 text-xs font-mono text-ink">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 / PROCESS ================= -->
+    <section id="process" class="py-20 md:py-28 border-b border-stone-200">
+      <div class="wrap">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-signal font-medium">03 / Process</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl text-ink tracking-tight leading-[1.08]">A calm, predictable workflow</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-stone-200 border border-stone-200 reveal">
+          <div class="bg-white p-7">
+            <span class="font-serif text-3xl text-signal">01</span>
+            <h3 class="mt-5 font-serif text-xl text-ink">Discover</h3>
+            <p class="mt-2.5 text-sm text-stone-600 leading-relaxed">We define business objectives, user journeys, scope, and technical constraints upfront.</p>
+          </div>
+          <div class="bg-white p-7">
+            <span class="font-serif text-3xl text-signal">02</span>
+            <h3 class="mt-5 font-serif text-xl text-ink">Design &amp; Architect</h3>
+            <p class="mt-2.5 text-sm text-stone-600 leading-relaxed">Clear wireframes, database schema, and API contracts structured for long-term speed.</p>
+          </div>
+          <div class="bg-white p-7">
+            <span class="font-serif text-3xl text-signal">03</span>
+            <h3 class="mt-5 font-serif text-xl text-ink">Build &amp; Test</h3>
+            <p class="mt-2.5 text-sm text-stone-600 leading-relaxed">Weekly staging demos, cross-device QA, accessibility checks, and automated API tests.</p>
+          </div>
+          <div class="bg-white p-7">
+            <span class="font-serif text-3xl text-signal">04</span>
+            <h3 class="mt-5 font-serif text-xl text-ink">Launch &amp; Support</h3>
+            <p class="mt-2.5 text-sm text-stone-600 leading-relaxed">Smooth deployment, SSL &amp; analytics setup, plus optional ongoing iteration and care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 / CONTACT ================= -->
+    <section id="contact" class="py-20 md:py-28">
+      <div class="wrap">
+        <!-- Contact Info -->
+        <div class="max-w-3xl reveal">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-signal font-medium">04 / Contact</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
+            Let’s build something <em class="italic text-signal font-normal">enduring</em>.
+          </h2>
+          <p class="mt-5 text-stone-600 leading-relaxed">
+            Share your project goals, target timeline, or team opportunity directly via email or phone. I respond to every message within one business day.
+          </p>
+        </div>
+
+        <!-- Three Contact Boxes -->
+        <div class="mt-10 grid sm:grid-cols-3 gap-5 reveal">
+          <a href="mailto:saivanguri42@gmail.com" class="tilt-card bg-white border border-stone-200 p-6 rounded-sm block group">
+            <div class="tilt-inner">
+              <div class="w-10 h-10 bg-paper border border-stone-200 flex items-center justify-center text-signal mb-4 group-hover:bg-signal group-hover:text-white group-hover:border-signal transition-colors rounded-sm">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <span class="block font-mono text-[11px] uppercase tracking-[0.12em] text-stone-600">Email</span>
+              <span class="mt-1.5 block font-medium text-ink break-all group-hover:text-signal transition-colors">saivanguri42@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="tel:+919392838272" class="tilt-card bg-white border border-stone-200 p-6 rounded-sm block group">
+            <div class="tilt-inner">
+              <div class="w-10 h-10 bg-paper border border-stone-200 flex items-center justify-center text-signal mb-4 group-hover:bg-signal group-hover:text-white group-hover:border-signal transition-colors rounded-sm">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </div>
+              <span class="block font-mono text-[11px] uppercase tracking-[0.12em] text-stone-600">Phone</span>
+              <span class="mt-1.5 block font-medium text-ink group-hover:text-signal transition-colors">+91 93928 38272</span>
+            </div>
+          </a>
+
+          <div class="tilt-card bg-white border border-stone-200 p-6 rounded-sm">
+            <div class="tilt-inner">
+              <div class="w-10 h-10 bg-paper border border-stone-200 flex items-center justify-center text-signal mb-4 rounded-sm">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <span class="block font-mono text-[11px] uppercase tracking-[0.12em] text-stone-600">Location</span>
+              <span class="mt-1.5 block font-medium text-ink">Hyderabad, Telangana, IN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center gap-3 reveal">
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 bg-white border border-stone-200 flex items-center justify-center text-ink hover:border-ink hover:text-signal transition-colors rounded-sm">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 bg-white border border-stone-200 flex items-center justify-center text-ink hover:border-ink hover:text-signal transition-colors rounded-sm">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="https://x.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" class="w-10 h-10 bg-white border border-stone-200 flex items-center justify-center text-ink hover:border-ink hover:text-signal transition-colors rounded-sm">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-stone-200 bg-paper py-10">
+    <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-600">
+      <p>&copy; <span id="year"></span> Sai Ganesh. Hyderabad, Telangana, India.</p>
+      <a href="#top" class="inline-flex items-center gap-1.5 text-ink hover:text-signal transition-colors uppercase tracking-[0.1em]">
+        <span>Back to top</span>
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 bg-ink text-paper text-sm shadow-xl rounded-sm border-l-4 border-signal">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-signal shrink-0"></i>
+    <span id="toastText">Message received.</span>
+  </div>
+
+  <!-- ================= INTERACTIVITY ================= -->
+  <script>
+    // Render Lucide icons
+    lucide.createIcons();
+
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Subtle Web Audio synthesizer (unlocked on user gesture)
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = false;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function setEnabled(next) {
+        enabled = next;
+        if (enabled) {
+          ensureContext();
+          playTone(520, 0.08, 'sine', 0.04);
+        }
+        updateUI();
+      }
+
+      function isEnabled() {
+        return enabled;
+      }
+
+      function updateUI() {
+        const offIcon = document.getElementById('soundIconOff');
+        const onIcon = document.getElementById('soundIconOn');
+        const label = document.getElementById('soundLabel');
+        const loaderBtn = document.getElementById('enableSoundBtn');
+        if (offIcon) offIcon.classList.toggle('hidden', enabled);
+        if (onIcon) onIcon.classList.toggle('hidden', !enabled);
+        if (label) label.textContent = enabled ? 'Sound On' : 'Sound Off';
+        if (loaderBtn) loaderBtn.textContent = enabled ? 'Sound: On' : 'Sound: Off';
+      }
+
+      function playTone(freq, duration = 0.07, type = 'sine', volume = 0.03) {
+        if (!enabled) return;
+        const audioCtx = ensureContext();
+        if (!audioCtx) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration + 0.02);
+        } catch (_) {}
+      }
+
+      return {
+        setEnabled,
+        isEnabled,
+        reveal: () => playTone(390, 0.09, 'triangle', 0.025),
+        tick: () => playTone(660, 0.035, 'sine', 0.012),
+        click: () => playTone(580, 0.06, 'sine', 0.03)
+      };
+    })();
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const enableSoundBtn = document.getElementById('enableSoundBtn');
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener('click', () => SoundFX.setEnabled(!SoundFX.isEnabled()));
+    }
+    if (enableSoundBtn) {
+      enableSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundFX.setEnabled(!SoundFX.isEnabled());
+      });
+    }
+
+    // Page loader progress & dismiss
+    const loaderBar = document.getElementById('loaderBar');
+    const pageLoader = document.getElementById('page-loader');
+    requestAnimationFrame(() => {
+      if (loaderBar) loaderBar.style.width = '72%';
+    });
+    window.addEventListener('load', () => {
+      if (loaderBar) loaderBar.style.width = '100%';
+      setTimeout(() => {
+        if (pageLoader) pageLoader.classList.add('is-loaded');
+        SoundFX.reveal();
+      }, 420);
+    });
+
+    // Toast notification helper (never uses alert())
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+    function showToast(msg, isError = false) {
+      toastText.textContent = msg;
+      toast.style.borderLeftColor = isError ? '#DC2626' : '#E04422';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMenu(forceClose = false) {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      const nextOpen = forceClose ? false : !isOpen;
+      mobileMenu.classList.toggle('hidden', !nextOpen);
+      menuIconOpen.classList.toggle('hidden', nextOpen);
+      menuIconClose.classList.toggle('hidden', !nextOpen);
+      SoundFX.click();
+    }
+    menuBtn.addEventListener('click', () => toggleMenu());
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => toggleMenu(true));
+    });
+
+    // Scroll Reveal with IntersectionObserver + sound cue
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          SoundFX.reveal();
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Scroll progress bar + subtle scroll tick sound
+    const scrollProgress = document.getElementById('scroll-progress');
+    let lastScrollBucket = 0;
+    let scrollProgressRatio = 0;
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgressRatio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      if (scrollProgress) scrollProgress.style.width = `${scrollProgressRatio * 100}%`;
+
+      const bucket = Math.floor(scrollProgressRatio * 24);
+      if (bucket !== lastScrollBucket) {
+        lastScrollBucket = bucket;
+        SoundFX.tick();
+      }
+    }, { passive: true });
+
+    // Interactive 3D Card Tilt Effect
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+      card.addEventListener('click', () => SoundFX.click());
+    });
+
+    // Subtle 3D Geometric Background in Hero using Three.js
+    function initHero3D() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.z = 8;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const group = new THREE.Group();
+      group.position.x = window.innerWidth >= 1024 ? 2.8 : 0;
+      scene.add(group);
+
+      // Wireframe Icosahedron (editorial accent)
+      const geo1 = new THREE.IcosahedronGeometry(2.1, 1);
+      const mat1 = new THREE.MeshBasicMaterial({ color: 0xE04422, wireframe: true, transparent: true, opacity: 0.22 });
+      const mesh1 = new THREE.Mesh(geo1, mat1);
+      group.add(mesh1);
+
+      // Inner Torus Knot
+      const geo2 = new THREE.TorusKnotGeometry(1.05, 0.22, 64, 12);
+      const mat2 = new THREE.MeshBasicMaterial({ color: 0x141413, wireframe: true, transparent: true, opacity: 0.12 });
+      const mesh2 = new THREE.Mesh(geo2, mat2);
+      group.add(mesh2);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function resize() {
+        const parent = canvas.parentElement;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        group.position.x = window.innerWidth >= 1024 ? 2.8 : 0;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        mesh1.rotation.x += 0.002;
+        mesh1.rotation.y += 0.003;
+        mesh2.rotation.x -= 0.003;
+        mesh2.rotation.y -= 0.002;
+
+        group.rotation.y += (mouseX * 0.35 - group.rotation.y) * 0.04;
+        group.rotation.x += (mouseY * 0.25 - group.rotation.x) * 0.04;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // Full-page 3D ambient particle & wireframe field driven by scroll
+    function initPage3D() {
+      const canvas = document.getElementById('page-3d-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 14;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const particleCount = 160;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 28;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 24;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
+      }
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x141413,
+        size: 0.12,
+        transparent: true,
+        opacity: 0.32
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      const octaGeo = new THREE.OctahedronGeometry(3.2, 0);
+      const octaMat = new THREE.MeshBasicMaterial({
+        color: 0xE04422,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.09
+      });
+      const octa = new THREE.Mesh(octaGeo, octaMat);
+      octa.position.set(-6, -2, -5);
+      scene.add(octa);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5);
+        mouseY = (e.clientY / window.innerHeight - 0.5);
+      });
+
+      function resize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        particles.rotation.y += 0.0008;
+        particles.rotation.x = scrollProgressRatio * Math.PI * 0.6 + mouseY * 0.12;
+        particles.position.y = (scrollProgressRatio - 0.5) * -3.5;
+
+        octa.rotation.x += 0.0015;
+        octa.rotation.y = scrollProgressRatio * Math.PI * 1.4 + mouseX * 0.4;
+        octa.position.y = 2 - scrollProgressRatio * 5;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    window.addEventListener('load', () => {
+      initHero3D();
+      initPage3D();
+    });
+  </script>
+</body>
+</html>
